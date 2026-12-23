@@ -168,10 +168,10 @@ const Header = (props: HeaderProps) => {
             >
               <span
                 aria-hidden="true"
-                className={`absolute top-1 left-1 h-8 w-8 rounded-full shadow-md transition-transform duration-300 ${
+                className={`absolute h-8 w-8 top-[0.2rem] rounded-full shadow-md transition-transform duration-300 ${
                   theme === "dark"
-                    ? "translate-x-0 bg-[#292720]"
-                    : "translate-x-10 bg-[#FFFDF4]"
+                    ? "translate-x-0 bg-[#292720] left-[0.15rem]"
+                    : "translate-x-10 bg-[#FFFDF4] left-1"
                 }`}
               />
               <Sun
