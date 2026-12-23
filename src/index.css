@@ -224,3 +224,642 @@
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
 }
+
+/* Reusable application theme palette.
+   Semantic variables are intentionally outside @layer so they take precedence
+   over the duplicate shadcn theme definitions above.
+   Dark values preserve the existing UI direction; light values provide a
+   warm neutral surface without using pure white for every container.
+*/
+:root,
+:root.light {
+  --background: 60 100% 97%;
+  --foreground: 224 21% 14%;
+  --border: 42 18% 83%;
+  --card: 60 100% 97%;
+  --card-foreground: 224 21% 14%;
+  --card-border: 42 22% 87%;
+  --sidebar: 60 100% 97%;
+  --sidebar-foreground: 224 21% 14%;
+  --sidebar-border: 42 18% 84%;
+  --sidebar-primary: 38 82% 43%;
+  --sidebar-primary-foreground: 60 100% 97%;
+  --sidebar-accent: 38 38% 94%;
+  --sidebar-accent-foreground: 224 21% 18%;
+  --sidebar-ring: 38 82% 43%;
+  --popover: 60 100% 97%;
+  --popover-foreground: 224 21% 14%;
+  --popover-border: 42 22% 87%;
+  --primary: 38 82% 43%;
+  --primary-foreground: 60 100% 97%;
+  --secondary: 42 22% 93%;
+  --secondary-foreground: 224 21% 18%;
+  --muted: 42 24% 94%;
+  --muted-foreground: 35 10% 45%;
+  --accent: 38 38% 94%;
+  --accent-foreground: 224 21% 18%;
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 42 18% 83%;
+  --ring: 38 82% 43%;
+
+  --devotion-bg: #FFFFF0;
+  --devotion-neon: #FFFFF0;
+  --devotion-surface: #FFFFF0;
+  --devotion-gold: #A96F20;
+  --devotion-gold-bright: #C56A18;
+  --devotion-purple: #7C3AED;
+  --theme-shadow: rgba(30, 41, 59, 0.12);
+}
+
+:root.dark {
+  --background: 222 26% 7%;
+  --foreground: 220 14% 93%;
+  --border: 220 13% 20%;
+  --card: 222 18% 11%;
+  --card-foreground: 220 14% 93%;
+  --card-border: 220 13% 20%;
+  --sidebar: 222 26% 7%;
+  --sidebar-foreground: 220 14% 93%;
+  --sidebar-border: 220 13% 16%;
+  --sidebar-primary: 43 96% 50%;
+  --sidebar-primary-foreground: 222 26% 7%;
+  --sidebar-accent: 222 16% 14%;
+  --sidebar-accent-foreground: 34 20% 80%;
+  --sidebar-ring: 43 96% 50%;
+  --popover: 222 18% 11%;
+  --popover-foreground: 220 14% 93%;
+  --popover-border: 220 13% 20%;
+  --primary: 43 96% 50%;
+  --primary-foreground: 222 26% 7%;
+  --secondary: 220 13% 18%;
+  --secondary-foreground: 34 20% 85%;
+  --muted: 220 13% 16%;
+  --muted-foreground: 220 9% 62%;
+  --accent: 43 55% 50%;
+  --accent-foreground: 34 20% 96%;
+  --destructive: 0 65% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 220 13% 18%;
+  --ring: 43 96% 50%;
+
+  --devotion-bg: #0F1117;
+  --devotion-neon: #0B0D14;
+  --devotion-surface: #20242F;
+  --devotion-gold: #EAB308;
+  --devotion-gold-bright: #FDE68A;
+  --devotion-purple: #A855F7;
+  --theme-shadow: rgba(0, 0, 0, 0.55);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Light-theme component palette:
+   ivory surfaces + warm charcoal text + champagne gold accents.
+*/
+:root.light {
+  --light-ivory: #FFFFF0;
+  --light-ivory-soft: #F8F6E9;
+  --light-ivory-raised: #FFFDF4;
+  --light-charcoal: #292720;
+  --light-charcoal-soft: #625F55;
+  --light-gold: #A96F20;
+  --light-gold-soft: #C69A50;
+  --light-gold-pale: #F1E5C5;
+  --light-border: #DED8C3;
+  --light-border-strong: #C9BF9F;
+  --light-shadow: rgba(79, 67, 38, 0.14);
+}
+
+:root.light body,
+:root.light #root {
+  background: var(--light-ivory);
+  color: var(--light-charcoal);
+}
+
+:root.light .glass-card {
+  background: rgba(255, 255, 240, 0.82);
+  border: 1px solid rgba(169, 111, 32, 0.22);
+  box-shadow: 0 18px 45px var(--light-shadow);
+  backdrop-filter: blur(18px);
+}
+
+:root.light .glass-button {
+  background: rgba(255, 255, 240, 0.72);
+  border: 1px solid rgba(169, 111, 32, 0.18);
+}
+
+:root.light .text-\[\#b8a88a\],
+:root.light .text-\[\#c8a88a\] {
+  color: #77705F;
+}
+
+:root.light .gold-gradient-text {
+  background-image: linear-gradient(90deg, #8A5A16, #C9A45C);
+}
+
+/* Convert the application's existing dark-only component backgrounds. */
+:root.light [class*="bg-[#13100d]"],
+:root.light [class*="bg-[#1a1510]"],
+:root.light [class*="bg-[#1e1810]"],
+:root.light [class*="bg-[#221b12]"],
+:root.light [class*="bg-[#2a2018]"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="border-[#2e2418]"],
+:root.light [class*="border-[#2a231a]"],
+:root.light [class*="border-[#3e3020]"] {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="divide-[#1e1810]"] {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="hover:bg-[#2a2018]"]:hover,
+:root.light [class*="hover:bg-[#1a1510]"]:hover {
+  background-color: var(--light-gold-pale) !important;
+}
+
+:root.light .bg-\[\#2a2418\],
+:root.light .before\:border-\[\#3a3020\]::before {
+  background-color: #e9c488;
+  border-color: rgba(169, 111, 32, 0.38);
+}
+
+/* Text colors used throughout the original dark UI. */
+:root.light .text-white {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light .text-white.text-sm.leading-tight.truncate,
+:root.light .text-white.w-12.h-12 {
+    color: #fff !important;
+}
+
+
+:root.light [class*="text-[#fafafa]"] {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light [class*="text-[#ffffff]"],
+:root.light [class*="text-[#fff]"],
+:root.light [class*="text-[#e5e7eb]"],
+:root.light [class*="text-[#e2e8f0]"],
+:root.light [class*="text-[#f1f5f9]"] {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light .text-slate-50,
+:root.light .text-slate-100,
+:root.light .text-slate-200,
+:root.light .text-slate-300,
+:root.light .text-slate-400,
+:root.light .text-slate-500,
+:root.light .text-gray-50,
+:root.light .text-gray-100,
+:root.light .text-gray-200,
+:root.light .text-gray-300,
+:root.light .text-gray-400,
+:root.light .text-gray-500,
+:root.light .text-zinc-300,
+:root.light .text-zinc-400,
+:root.light .text-zinc-500,
+:root.light .text-neutral-300,
+:root.light .text-neutral-400,
+:root.light .text-neutral-500 {
+  color: var(--light-charcoal-soft) !important;
+}
+
+:root.light [class*="text-[#b1ada4]"],
+:root.light [class*="text-[#9a8668]"],
+:root.light [class*="text-[#7a6b55]"] {
+  color: var(--light-charcoal-soft) !important;
+}
+
+:root.light [class*="text-[#5a4e3a]"],
+:root.light [class*="text-[#6b5e4a]"],
+:root.light [class*="text-[#4a3d2e]"],
+:root.light [class*="text-[#3a3020]"] {
+  color: #77705F !important;
+}
+
+:root.light [class*="text-[#c8a46e]"],
+:root.light [class*="text-devotion-gold"] {
+  color: var(--light-gold) !important;
+}
+
+:root.light .text-slate-400 {
+  color: #77705F !important;
+}
+
+:root.light .hover\:text-white:hover {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light [class*="hover:text-[#c8a46e]"]:hover {
+  color: var(--light-gold) !important;
+}
+
+/* Luxury surfaces for cards, dialogs, drawers, selects, and tables. */
+:root.light [role="dialog"],
+:root.light [role="menu"],
+:root.light [role="listbox"],
+:root.light .glass-card {
+  background-color: rgba(255, 255, 240, 0.94);
+}
+
+:root.light table {
+  background: var(--light-ivory-raised);
+}
+
+:root.light thead,
+:root.light [class*="bg-card"] {
+  background: var(--light-ivory-soft) !important;
+}
+
+:root.light tbody tr:hover,
+:root.light [class*="hover:bg-[#1a1510]"]:hover {
+  background-color: #F3EEDC !important;
+}
+
+/* Keep destructive, success, and state accents readable on ivory. */
+:root.light [class*="bg-emerald-400/"] {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+:root.light [class*="bg-orange-400/"] {
+  background-color: rgba(217, 119, 6, 0.12) !important;
+}
+
+:root.light [class*="border-devotion-gold"],
+:root.light [class*="border-[#c8a46e]"],
+:root.light [class*="border-[#c8a46e]/"] {
+  border-color: rgba(169, 111, 32, 0.38) !important;
+}
+
+:root.light [class*="bg-devotion-gold/"] {
+  background-color: rgba(169, 111, 32, 0.10) !important;
+}
+
+:root.light [class*="shadow-[0_0_20px"] {
+  box-shadow: 0 8px 24px rgba(169, 111, 32, 0.16) !important;
+}
+
+/* Final light-theme compatibility pass for legacy dark component colors.
+   These rules normalize components that still use hard-coded dark hex values.
+*/
+:root.light [class*="bg-[#13100d]"],
+:root.light [class*="bg-[#161515]"],
+:root.light [class*="bg-[#0f1117]"],
+:root.light [class*="bg-[#0F1117]"],
+:root.light [class*="bg-[#0b0d14]"],
+:root.light [class*="bg-[#1a1510]"],
+:root.light [class*="bg-[#1e1810]"],
+:root.light [class*="bg-[#221b12]"],
+:root.light [class*="bg-[#2a2018]"],
+:root.light [class*="bg-[#201a13]"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="bg-white/5"],
+:root.light [class*="bg-white/10"],
+:root.light [class*="bg-white/20"] {
+  background-color: rgba(255, 255, 240, 0.72) !important;
+}
+
+:root.light [class*="hover:bg-white/10"]:hover,
+:root.light [class*="hover:bg-white/20"]:hover,
+:root.light [class*="hover:bg-[#2a2018]"]:hover,
+:root.light [class*="hover:bg-[#1a1510]"]:hover,
+:root.light [class*="hover:bg-[#1e1810]"]:hover {
+  background-color: var(--light-gold-pale) !important;
+}
+
+:root.light [class*="border-[#2e2418]"],
+:root.light [class*="border-[#2a231a]"],
+:root.light [class*="border-[#3e3020]"],
+:root.light [class*="border-[#2a2418]"],
+:root.light [class*="border-white/10"],
+:root.light [class*="border-white/20"] {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="text-[#fafafa]"],
+:root.light [class*="text-[#ffffff]"],
+:root.light [class*="text-[#fff]"],
+:root.light [class*="text-[#f1f5f9]"],
+:root.light [class*="text-[#e2e8f0]"],
+:root.light [class*="text-[#e5e7eb]"],
+:root.light [class*="text-[#b1ada4]"],
+:root.light [class*="text-[#a8987a]"],
+:root.light [class*="text-[#9a8668]"],
+:root.light [class*="text-[#8a7a65]"],
+:root.light [class*="text-[#7a6b55]"],
+:root.light [class*="text-[#6b5e4a]"],
+:root.light [class*="text-[#4a3d2e]"],
+:root.light [class*="text-[#3a3020]"] {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light [class*="text-slate-400"],
+:root.light [class*="text-slate-500"],
+:root.light [class*="text-gray-400"],
+:root.light [class*="text-gray-500"],
+:root.light [class*="text-zinc-400"],
+:root.light [class*="text-zinc-500"],
+:root.light [class*="text-neutral-400"],
+:root.light [class*="text-neutral-500"] {
+  color: var(--light-charcoal-soft) !important;
+}
+
+:root.light [class*="bg-devotion-neon"],
+:root.light [class*="bg-devotion-bg"] {
+  background-color: var(--light-ivory) !important;
+}
+
+:root.light [class*="bg-devotion-surface"] {
+  background-color: rgba(255, 255, 240, 0.88) !important;
+}
+
+:root.light [class*="bg-black/50"] {
+  background-color: rgba(65, 59, 45, 0.28) !important;
+}
+
+:root.light [class*="placeholder-[#3a3020"]::placeholder {
+  color: #8A8475 !important;
+}
+
+:root.light input,
+:root.light textarea,
+:root.light select {
+  color: var(--light-charcoal);
+  background-color: var(--light-ivory-raised);
+  border-color: var(--light-border);
+}
+
+:root.light input:focus,
+:root.light textarea:focus,
+:root.light select:focus {
+  border-color: var(--light-gold-soft) !important;
+  outline-color: rgba(169, 111, 32, 0.18);
+  box-shadow: 0 0 0 3px rgba(169, 111, 32, 0.10);
+}
+
+:root.light [role="dialog"],
+:root.light [role="menu"],
+:root.light [role="listbox"],
+:root.light [data-radix-popper-content-wrapper] {
+  color: var(--light-charcoal);
+}
+
+:root.light [class*="divide-[#1e1810]"] > * + * {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="hover:text-white"]:hover,
+:root.light [class*="hover:text-[#c8a46e]"]:hover {
+  color: var(--light-gold) !important;
+}
+
+:root.light [class*="border-devotion-gold"],
+:root.light [class*="border-[#c8a46e]"] {
+  border-color: rgba(169, 111, 32, 0.38) !important;
+}
+
+:root.light [class*="text-devotion-gold"],
+:root.light [class*="text-[#c8a46e]"] {
+  color: var(--light-gold) !important;
+}
+
+:root.light [class*="bg-devotion-gold/"] {
+  background-color: rgba(169, 111, 32, 0.10) !important;
+}
+
+:root.light [class*="hover:bg-devotion-gold"]:hover {
+  background-color: #B77A2A !important;
+  color: #FFFDF4 !important;
+}
+
+:root.light [class*="bg-devotion-gold"] {
+  background-color: #B77A2A !important;
+}
+
+:root.light [class*="text-devotion-bg"] {
+  color: var(--light-ivory) !important;
+}
+
+/* Keep the full light-theme surface/text system consistent for components
+   that use Tailwind's standard neutral scales or additional legacy hex tones.
+*/
+:root.light .text-slate-100,
+:root.light .text-slate-200,
+:root.light .text-slate-300,
+:root.light .text-slate-600,
+:root.light .text-slate-700,
+:root.light .text-slate-800,
+:root.light .text-slate-900,
+:root.light .text-gray-100,
+:root.light .text-gray-200,
+:root.light .text-gray-300,
+:root.light .text-gray-600,
+:root.light .text-gray-700,
+:root.light .text-gray-800,
+:root.light .text-gray-900,
+:root.light .text-zinc-100,
+:root.light .text-zinc-200,
+:root.light .text-zinc-300,
+:root.light .text-zinc-600,
+:root.light .text-zinc-700,
+:root.light .text-zinc-800,
+:root.light .text-zinc-900,
+:root.light .text-neutral-100,
+:root.light .text-neutral-200,
+:root.light .text-neutral-300,
+:root.light .text-neutral-600,
+:root.light .text-neutral-700,
+:root.light .text-neutral-800,
+:root.light .text-neutral-900,
+:root.light .text-stone-100,
+:root.light .text-stone-200,
+:root.light .text-stone-300,
+:root.light .text-stone-600,
+:root.light .text-stone-700,
+:root.light .text-stone-800,
+:root.light .text-stone-900,
+:root.light .text-black {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light [class*="text-[#13100d]"],
+:root.light [class*="text-[#1a1510]"],
+:root.light [class*="text-[#1e1810]"],
+:root.light [class*="text-[#292720]"],
+:root.light [class*="text-[#2a2018]"] {
+  color: var(--light-charcoal) !important;
+}
+
+:root.light [class*="bg-[#292720]"],
+:root.light [class*="bg-[#13100d]"],
+:root.light [class*="bg-[#161515]"],
+:root.light [class*="bg-[#0f1117]"],
+:root.light [class*="bg-[#0B0D14]"],
+:root.light [class*="bg-[#1a1510]"],
+:root.light [class*="bg-[#1e1810]"],
+:root.light [class*="bg-[#2a231a]"],
+:root.light [class*="bg-[#2a2018]"],
+:root.light [class*="bg-[#201a13]"],
+:root.light [class*="bg-black"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="bg-slate-950"],
+:root.light [class*="bg-slate-900"],
+:root.light [class*="bg-gray-950"],
+:root.light [class*="bg-gray-900"],
+:root.light [class*="bg-zinc-950"],
+:root.light [class*="bg-zinc-900"],
+:root.light [class*="bg-neutral-950"],
+:root.light [class*="bg-neutral-900"],
+:root.light [class*="bg-stone-950"],
+:root.light [class*="bg-stone-900"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="border-slate-700"],
+:root.light [class*="border-slate-800"],
+:root.light [class*="border-gray-700"],
+:root.light [class*="border-gray-800"],
+:root.light [class*="border-zinc-700"],
+:root.light [class*="border-zinc-800"],
+:root.light [class*="border-neutral-700"],
+:root.light [class*="border-neutral-800"],
+:root.light [class*="border-stone-700"],
+:root.light [class*="border-stone-800"],
+:root.light [class*="border-[#2e2418]"],
+:root.light [class*="border-[#2a231a]"],
+:root.light [class*="border-[#3e3020]"],
+:root.light [class*="border-[#2a2418]"] {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="hover:text-slate-"] ,
+:root.light [class*="hover:text-gray-"] ,
+:root.light [class*="hover:text-zinc-"] ,
+:root.light [class*="hover:text-neutral-"] ,
+:root.light [class*="hover:text-stone-"] ,
+:root.light [class*="hover:text-white"] {
+  color: var(--light-gold) !important;
+}
+
+/* Review question drawer: keep the fixed ivory panel and status colors crisp
+   against its warm ivory background.
+*/
+:root.light [class*="bg-[#0f0d0a]"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="border-l border-[#2a231a]"] {
+  border-left-color: var(--light-border) !important;
+  box-shadow: -18px 0 45px var(--light-shadow) !important;
+}
+
+:root.light [class*="bg-[#549956]"] {
+  color: #35633A !important;
+  border-color: #A9C9AA !important;
+}
+
+:root.light [class*="bg-[#ff0000]/60"] {
+  background-color: #F4DEDA !important;
+  color: #9A3D35 !important;
+  border-color: #DDB8B1 !important;
+}
+
+:root.light [class*="bg-[#c8a46e]"] {
+  color: #70501F !important;
+  border-color: #C9B989 !important;
+}
+
+:root.light [class*="bg-[#c8a46e]/"] {
+  background-color: rgba(169, 111, 32, 0.12) !important;
+  color: var(--light-gold) !important;
+}
+
+:root.light [class*="hover:bg-[#2a2018]"]:hover {
+  background-color: var(--light-gold-pale) !important;
+}
+
+/* Component-specific luxury ivory overrides for quiz and drag/drop surfaces. */
+:root.light [class*="bg-[#17140e]"],
+:root.light [class*="bg-[#1a1510]"],
+:root.light [class*="bg-[#1e1810]"] {
+  background-color: var(--light-ivory-raised) !important;
+}
+
+:root.light [class*="border-[#1e1810]"],
+:root.light [class*="border-[#3a3028]"],
+:root.light [class*="border-[#2e2418]"] {
+  border-color: var(--light-border) !important;
+}
+
+:root.light [class*="hover:border-emerald-400"]:hover,
+:root.light [class*="hover:border-red-400"]:hover {
+  border-color: var(--light-gold-soft) !important;
+}
+
+:root.light [class*="bg-emerald-400/20"],
+:root.light [class*="bg-red-400/20"] {
+  background-color: var(--light-gold-pale) !important;
+}
+
+/* Keep solid gold actions distinct from pale gold surface tints. */
+:root.light [class~="bg-devotion-gold"] {
+  background-color: #B77A2A !important;
+  color: #FFFDF4 !important;
+}
+
+:root.light [class*="bg-devotion-gold/"] {
+  background-color: rgba(169, 111, 32, 0.10) !important;
+}
+
+:root.light [class*="hover:bg-devotion-gold"]:hover {
+  background-color: #A96F20 !important;
+  color: #FFFDF4 !important;
+}
+
+/* Review score panel and translucent result effects. */
+:root.light [class*="from-[#1a1510]"],
+:root.light [class*="to-[#181818]"] {
+  --tw-gradient-from: var(--light-ivory-raised) var(--tw-gradient-from-position);
+  --tw-gradient-to: var(--light-ivory-soft) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  background: linear-gradient(to bottom, var(--light-ivory-raised), var(--light-ivory-soft)) !important;
+}
+
+:root.light [class*="bg-white/10"] {
+  background-color: rgba(169, 111, 32, 0.10) !important;
+}
+
+:root.light [class*="bg-white/20"] {
+  background-color: rgba(169, 111, 32, 0.16) !important;
+}
+
+:root.light [class*="bg-white rounded-full"] {
+  background-color: var(--light-gold) !important;
+}
+
+:root.light [class*="text-yellow-400"] {
+  color: #A96F20 !important;
+}
+
+:root.light [id="view-score"] {
+  border-color: var(--light-border) !important;
+  box-shadow: 0 18px 45px var(--light-shadow) !important;
+}

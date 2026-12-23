@@ -2,7 +2,13 @@ import { SchoolIcon, Star, UserPlus2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { convertTime } from "../../../utils/convertTime";
-import { LeaderBoard } from "@/pages/LeaderboardPage";
+
+interface LeaderBoard {
+  studentName: string;
+  school_name: string;
+  class_name: string;
+  score: number;
+}
 
 interface dataSlide {
   title: string;

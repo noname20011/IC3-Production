@@ -12,11 +12,12 @@ module.exports = {
       colors: {
         // card-bg
         devotion: {
-          bg: "#0F1117",
-          surface: "rgba(255, 255, 255, 0.05)",
-          gold: "#EAB308",
-          purple: "#A855F7",
-          neon: "#0B0D14"
+          bg: "var(--devotion-bg)",
+          surface: "var(--devotion-surface)",
+          gold: "var(--devotion-gold)",
+          "gold-bright": "var(--devotion-gold-bright)",
+          purple: "var(--devotion-purple)",
+          neon: "var(--devotion-neon)"
         },
 
         background: "hsl(var(--background))",

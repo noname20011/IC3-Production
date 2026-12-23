@@ -38,7 +38,7 @@ export default function HomePage() {
       user: MOCK_LEADERBOARD[1],
       class: "7a2",
       point: 400,
-      time: 86,
+      time: 84,
     },
     {
       title: "Top #1 Server",
