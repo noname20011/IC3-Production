@@ -329,7 +329,7 @@ export default function Leaderboard() {
         whileTap={{ scale: 0.9 }}
         className="pointer-events-auto group fixed bottom-[30%] z-[500] right-4 md:right-10 flex items-center mb-2"
       >
-        <div className="mr-3 px-4 py-2 bg-primary text-surface font-black text-[10px] uppercase tracking-widest rounded-xl group-hover:opacity-0 opacity-100 transition-opacity duration-300 shadow-xl">
+        <div className="mr-3 px-4 py-2 bg-primary text-[#FFFDF4] font-black text-[10px] uppercase tracking-widest rounded-xl group-hover:opacity-0 opacity-100 transition-opacity duration-300 shadow-xl">
           Nhấn vào đây!
         </div>
         <div className="w-20 h-20 bg-white/10 backdrop-blur-md text-primary rounded-full flex items-center justify-center border border-primary/30 shadow-[0_0_20px_rgba(217,255,0,0.1)] hover:text-white hover:text-surface transition-colors cursor-pointer">

@@ -70,7 +70,7 @@ const HeaderNavQuestion = (props: HeaderNavQuestionProps) => {
                       title={`Q${i + 1}: ${typeLabels[question.type as QuestionType]}`}
                       className={`flex-1 h-2 rounded-full transition-all duration-300 ${
                         isActive
-                          ? "bg-[#c8a46e] shadow-sm shadow-[#c8a46e]/40"
+                          ? "bg-[#c8a46e]"
                           : done && isFlaggedQ
                             ? "bg-orange-400/70"
                             : done

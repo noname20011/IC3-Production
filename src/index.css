@@ -390,7 +390,7 @@ html.dark {
 
 :root.light .bg-\[\#2a2418\],
 :root.light .before\:border-\[\#3a3020\]::before {
-  background-color: #e9c488;
+  background-color: rgba(217, 119, 6, 0.12) !important;
   border-color: rgba(169, 111, 32, 0.38);
 }
 
@@ -451,9 +451,12 @@ html.dark {
   color: #77705F !important;
 }
 
-:root.light [class*="text-[#c8a46e]"],
-:root.light [class*="text-devotion-gold"] {
+:root.light [class*="text-[#c8a46e]"] {
   color: var(--light-gold) !important;
+}
+
+:root.light [class*="text-devotion-gold"].scale-110 {
+  color: var(--devotion-purple) !important;
 }
 
 :root.light .text-slate-400 {
@@ -466,6 +469,10 @@ html.dark {
 
 :root.light [class*="hover:text-[#c8a46e]"]:hover {
   color: var(--light-gold) !important;
+}
+
+:root.light .text-\[\#aea799\] {
+  color: #333 !important;
 }
 
 /* Luxury surfaces for cards, dialogs, drawers, selects, and tables. */
@@ -496,7 +503,7 @@ html.dark {
 }
 
 :root.light [class*="bg-orange-400/"] {
-  background-color: rgba(217, 119, 6, 0.12) !important;
+  background-color: #e9c488;
 }
 
 :root.light [class*="border-devotion-gold"],
@@ -655,6 +662,11 @@ html.dark {
 :root.light [class*="text-devotion-bg"] {
   color: var(--light-ivory) !important;
 }
+
+:root.light [class*="text-devotion-bg"].uppercase  {
+  color: inherit !important;
+}
+
 
 /* Keep the full light-theme surface/text system consistent for components
    that use Tailwind's standard neutral scales or additional legacy hex tones.
