@@ -1,6 +1,6 @@
 import { convertTime } from "@/utils/convertTime";
-import { LayoutDashboard, LayoutList } from "lucide-react";
-import { useEffect } from "react";
+import { LayoutDashboard, LayoutList, Moon, Sun } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCustomContext } from "../../hooks/use-context";
 import { useHandleBackReload } from "@/hooks/useHandleBackReload";
@@ -12,6 +12,29 @@ interface HeaderProps {
 const Header = (props: HeaderProps) => {
   const { locationPath } = props;
   const navigate = useNavigate();
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light",
+  );
+
+  useEffect(() => {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("light", !isDark);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const handleThemeClick = (event: MouseEvent<HTMLButtonElement>) => {
+    // Keyboard/assistive-technology activation has no meaningful pointer side.
+    if (event.detail === 0) {
+      setTheme((current) => (current === "dark" ? "light" : "dark"));
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const clickedRightSide = event.clientX >= bounds.left + bounds.width / 2;
+    setTheme(clickedRightSide ? "light" : "dark");
+  };
+
   const {
     setShowList,
     setTimeCountDown,
@@ -130,6 +153,42 @@ const Header = (props: HeaderProps) => {
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={theme === "dark"}
+              onClick={handleThemeClick}
+              className={`relative h-10 w-20 shrink-0 rounded-full border shadow-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-devotion-gold/60 ${
+                theme === "dark"
+                  ? "border-[#3e3020] bg-[#1a1510]"
+                  : "border-[#C9BF9F] bg-[#F1E5C5]"
+              }`}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute top-1 left-1 h-8 w-8 rounded-full shadow-md transition-transform duration-300 ${
+                  theme === "dark"
+                    ? "translate-x-0 bg-[#292720]"
+                    : "translate-x-10 bg-[#FFFDF4]"
+                }`}
+              />
+              <Sun
+                aria-hidden="true"
+                size={16}
+                className={`absolute right-[9px] top-1/2 z-10 -translate-y-1/2 transition-colors ${
+                  theme === "light" ? "text-[#A96F20]" : "text-[#A96F20]"
+                }`}
+              />
+              <Moon
+                aria-hidden="true"
+                size={16}
+                className={`absolute left-[9px] top-1/2 z-10 -translate-y-1/2 transition-colors ${
+                  theme === "dark" ? "text-[#FFFDF4]" : "text-[#625F55]"
+                }`}
+              />
+            </button>
             {/* Random Picker */}
             <a href="/random-picker" className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#1a1510] border border-[#2e2418] rounded-lg">
               <span className="text-2xl">
